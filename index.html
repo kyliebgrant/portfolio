@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kylie Grant</title>
-<meta name="claude:search" content="A one-page personal portfolio website for a B2B marketer focused on events, field marketing, ABM and content. Visitors scroll through a large editorial name headline, an abstract geometric illustration, headline results, selected projects labeled by area, an about section, experience and contact links. Bold condensed type with bold italic accents in forest green and blush pink on white, like an editorial magazine.">
+<meta name="claude:search" content="A one-page personal portfolio website for a B2B marketer focused on events, field marketing, ABM and content. Visitors scroll through a large editorial name headline, a collage of event photos, headline results, selected projects labeled by area, an about section, experience and contact links. Bold condensed type with bold italic accents in forest green and blush pink on white, like an editorial magazine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
 <style>
@@ -45,9 +45,14 @@ nav ul a:hover{color:var(--red)}
 .meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 28px;padding:0;list-style:none;color:var(--soft);font-size:15px}
 .meta b{color:var(--ink);font-weight:600}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.pass{position:relative;justify-self:center;width:min(100%,400px);aspect-ratio:4/5}
-.pass svg{width:100%;height:100%;display:block;overflow:visible}
-@media (prefers-reduced-motion:no-preference){.orbit{transform-box:view-box;transform-origin:170px 190px;animation:orb 40s linear infinite}@keyframes orb{to{transform:rotate(360deg)}}}
+.collage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr 1fr .62fr;gap:12px;width:min(100%,460px);justify-self:end;aspect-ratio:4/5}
+.collage img{width:100%;height:100%;object-fit:cover;display:block;border-radius:14px;background:var(--pink)}
+.collage .c1{grid-column:1;grid-row:1/3;border-radius:999px 999px 14px 14px;object-position:42% 50%}
+.collage .c2{grid-column:2;grid-row:1}
+.collage .c3{grid-column:2;grid-row:2/4}
+.collage .c4{grid-column:1;grid-row:3;background:var(--red);color:#fff;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center}
+.collage .c4 b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1}
+.collage .c4 span{font-size:13px;line-height:1.3;margin-top:4px;color:var(--pink)}
 .ticker{background:var(--ink);color:var(--bg);overflow:hidden;border-block:1.5px solid var(--ink)}
 .ticker .row{display:flex;gap:28px;white-space:nowrap;padding:12px 0;font-family:Anton,sans-serif;font-size:clamp(22px,3vw,34px);text-transform:uppercase;width:max-content}
 .ticker span::after{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--pink);margin-left:28px;vertical-align:middle}
@@ -59,7 +64,10 @@ nav ul a:hover{color:var(--red)}
 .work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.5vw,36px)}
 .proj{background:var(--card);border:1.5px solid var(--line);display:flex;flex-direction:column}
 .art{aspect-ratio:16/10;position:relative;overflow:hidden;border-bottom:1.5px solid var(--line)}
-.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art svg,.art>img{position:absolute;inset:0;width:100%;height:100%}
+.art>img{object-fit:cover;object-position:50% 35%}
+.art .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,20,18,.75),rgba(20,20,18,0) 55%)}
+.art .d{z-index:1}
 .art .d{position:absolute;left:5%;bottom:7%;right:5%;font-size:clamp(34px,5vw,64px);color:var(--fg)}
 .area{position:absolute;top:14px;left:14px;background:#fff;color:#1c1b1a;border:1.5px solid #1c1b1a;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;z-index:1}
 .pb{padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;gap:14px;flex:1}
@@ -99,7 +107,7 @@ nav ul a:hover{color:var(--red)}
 footer{background:var(--ink);color:var(--bg);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 @media (max-width:900px){.work{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:700px){.hgrid{grid-template-columns:minmax(0,1fr)}.pass{order:-1;width:min(78%,300px)}
+@media (max-width:700px){.hgrid{grid-template-columns:minmax(0,1fr)}.collage{order:-1;width:100%;justify-self:stretch;aspect-ratio:1/1}
 .exp li{grid-template-columns:minmax(0,1fr)}.clinks{grid-template-columns:minmax(0,1fr)}.clinks a:first-child{border-right:0;padding-right:0}.clinks a:last-child{padding-left:0}
 nav ul{gap:2px 16px;font-size:14px}}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-bottom:1.5px solid var(--line)}
@@ -127,17 +135,11 @@ nav ul{gap:2px 16px;font-size:14px}}
 <ul class="meta"><li><b>Events &amp; field marketing</b></li><li><b>ABM &amp; demand gen</b></li><li><b>Content</b></li><li><b>AI-first ops</b></li><li>Barcelona · happy to travel</li></ul>
 <div class="btns"><a class="cta" href="#work">See my work ↓</a><a class="cta ghost" href="#contact">Get in touch</a></div>
 </div>
-<div class="pass" aria-hidden="true">
-<svg viewBox="0 0 340 425">
-<circle cx="170" cy="190" r="128" fill="#f2c6c0"/>
-<g fill="#2f5d46"><circle cx="214" cy="26" r="3.2"/><circle cx="228" cy="26" r="3.2"/><circle cx="242" cy="26" r="3.2"/><circle cx="256" cy="26" r="3.2"/><circle cx="270" cy="26" r="3.2"/><circle cx="284" cy="26" r="3.2"/><circle cx="298" cy="26" r="3.2"/><circle cx="214" cy="40" r="3.2"/><circle cx="228" cy="40" r="3.2"/><circle cx="242" cy="40" r="3.2"/><circle cx="256" cy="40" r="3.2"/><circle cx="270" cy="40" r="3.2"/><circle cx="284" cy="40" r="3.2"/><circle cx="298" cy="40" r="3.2"/><circle cx="214" cy="54" r="3.2"/><circle cx="228" cy="54" r="3.2"/><circle cx="242" cy="54" r="3.2"/><circle cx="256" cy="54" r="3.2"/><circle cx="270" cy="54" r="3.2"/><circle cx="284" cy="54" r="3.2"/><circle cx="298" cy="54" r="3.2"/><circle cx="214" cy="68" r="3.2"/><circle cx="228" cy="68" r="3.2"/><circle cx="242" cy="68" r="3.2"/><circle cx="256" cy="68" r="3.2"/><circle cx="270" cy="68" r="3.2"/><circle cx="284" cy="68" r="3.2"/><circle cx="298" cy="68" r="3.2"/><circle cx="214" cy="82" r="3.2"/><circle cx="228" cy="82" r="3.2"/><circle cx="242" cy="82" r="3.2"/><circle cx="256" cy="82" r="3.2"/><circle cx="270" cy="82" r="3.2"/><circle cx="284" cy="82" r="3.2"/><circle cx="214" cy="96" r="3.2"/><circle cx="228" cy="96" r="3.2"/><circle cx="242" cy="96" r="3.2"/><circle cx="256" cy="96" r="3.2"/><circle cx="270" cy="96" r="3.2"/><circle cx="214" cy="110" r="3.2"/><circle cx="228" cy="110" r="3.2"/><circle cx="242" cy="110" r="3.2"/><circle cx="256" cy="110" r="3.2"/></g>
-<path d="M28 412 A112 112 0 0 1 252 412 Z" fill="#2f5d46"/>
-<path d="M70 412 A70 70 0 0 1 210 412" fill="none" stroke="#f2c6c0" stroke-width="3"/>
-<rect x="232" y="196" width="58" height="176" rx="29" fill="#1c1b1a" transform="rotate(-24 261 284)"/>
-<circle cx="74" cy="104" r="22" fill="#1c1b1a"/>
-<path d="M150 150 L150 230 M110 190 L190 190 M122 162 L178 218 M178 162 L122 218" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
-<g class="orbit"><circle cx="170" cy="190" r="160" fill="none" stroke="#1c1b1a" stroke-width="1.5" stroke-dasharray="2 7"/><circle cx="330" cy="190" r="11" fill="#2f5d46"/><circle cx="10" cy="190" r="7" fill="#1c1b1a"/></g>
-</svg>
+<div class="collage">
+<img class="c1" src="images/panel.jpg" alt="Panel discussion on stage at an Archlet event, with the audience in the foreground" width="1100" height="735">
+<img class="c2" src="images/elevate.jpg" alt="A full room at Archlet Elevate+ 2025 before the keynote" width="674" height="450">
+<img class="c3" src="images/audience.jpg" alt="Guests listening to a talk at an evening event by the water" width="1000" height="750">
+<div class="c4"><b>35+</b><span>events a year across the US and Europe</span></div>
 </div>
 </div>
 </div></header>
@@ -148,7 +150,7 @@ nav ul{gap:2px 16px;font-size:14px}}
 <div><b>€2.9M</b><span>pipeline influenced through events in 12 months</span></div>
 <div><b>€810K</b><span>closed-won revenue from events</span></div>
 <div><b>35+</b><span>events a year across the US and Europe</span></div>
-<div><b>75–80%</b><span>show-up rate, with 80–90% of attendees from ICP accounts</span></div>
+<div><b>78%</b><span>average show-up rate, with 85% of attendees from ICP accounts</span></div>
 </section>
 
 <section class="band" id="work"><div class="wrap">
@@ -201,13 +203,13 @@ agent:(bg)=>`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMax slice"><re
 };
 const projects=[
 {a:"Events",k:"stage",bg:"#1c1b1a",fg:"#fff",t:"Elevate+",h:"Flagship event, built from scratch",p:"Created Archlet's full-day flagship event and scaled it from one to three editions a year across Europe and the US, with a paid sponsorship program to fund it.",tags:["Flagship event","Sponsorship","EU + US"],s:[["1 → 3","editions a year"],["2","continents"],["Paid","sponsor program"]]},
-{a:"Field marketing",k:"dinner",bg:"#f2c6c0",fg:"#1c1b1a",t:"Exec Dinners",h:"Executive dinners & partner evenings",p:"Scaled executive dinners and conference networking evenings co-hosted with partners, reaching their customer base and opening new pipeline. Ran target accounts, pre-booked meetings and 24–48 hour follow-up with sales.",tags:["Field marketing","Partners","ABM"],s:[["80–90%","ICP attendees"],["75–80%","show-up rate"],["24–48h","follow-up"]]},
+{a:"Field marketing",k:"dinner",img:"images/networking.jpg",alt:"Guests talking at a partner networking evening",bg:"#1c1b1a",fg:"#fff",t:"Exec Dinners",h:"Executive dinners & partner evenings",p:"Scaled executive dinners and conference networking evenings co-hosted with partners, reaching their customer base and opening new pipeline. Ran target accounts, pre-booked meetings and 24–48 hour follow-up with sales.",tags:["Field marketing","Partners","ABM"],s:[["85%","ICP attendees"],["78%","show-up rate"],["24–48h","follow-up"]]},
 {a:"Events · Analytics",k:"pipeline",bg:"#f4f1ef",fg:"#2f5d46",t:"Event ROI",h:"An event portfolio that pays back",p:"Built event attribution and dashboards in HubSpot, reviewed them with sales, and cut or scaled every event on its numbers. Vendor negotiation brought costs down at the same time.",tags:["HubSpot","Attribution","Budget"],s:[["€2.9M","pipeline"],["€810K","closed-won"],["−20%","event costs"]]},
 {a:"ABM",k:"abm",bg:"#f2c6c0",fg:"#1c1b1a",t:"ABM Program",h:"Account-based campaigns with sales",p:"At Onlive, built ABM campaigns with sales for a list of target accounts, turning a cold target list into engaged buyers and booked meetings.",tags:["ABM","Sales alignment","Content"],s:[["27%","engagement rate"],["2.5x","qualified meetings"],["3","months"]]},
 {a:"Web & SEO",k:"web",bg:"#f4f1ef",fg:"#2f5d46",t:"Web Migration",h:"Website migration to HubSpot",p:"Led Onlive's move to HubSpot CMS, rebuilding the site plus campaign and event landing pages, and set it up to grow organic traffic.",tags:["HubSpot CMS","SEO","Landing pages"],s:[["+130%","organic traffic"],["6","months"],["HubSpot","CMS migration"]]},
 {a:"AI & automation",k:"agent",bg:"#2f5d46",fg:"#fff",t:"Event AI agent",h:"An agent that scores events",p:"Built agentic workflows for research, lead routing and reporting, including an agent that scores prospective events against our ICP and budget before we commit.",tags:["Claude","Clay","Zapier","HubSpot"],s:[["4–5h","saved a week"],["ICP","+ budget scoring"],["3","areas automated"]]}
 ];
-document.getElementById('projects').innerHTML=projects.map(x=>`<article class="proj"><div class="art" style="--fg:${x.fg}"><span class="area">${x.a}</span>${art[x.k](x.bg)}<h3 class="d">${x.t}</h3></div><div class="pb"><h3>${x.h}</h3><p>${x.p}</p><ul class="tags">${x.tags.map(t=>`<li>${t}</li>`).join('')}</ul><div class="stats">${x.s.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div></div></article>`).join('');
+document.getElementById('projects').innerHTML=projects.map(x=>`<article class="proj"><div class="art" style="--fg:${x.fg}"><span class="area">${x.a}</span>${x.img?`<img src="${x.img}" alt="${x.alt}" loading="lazy"><i class="shade"></i>`:art[x.k](x.bg)}<h3 class="d">${x.t}</h3></div><div class="pb"><h3>${x.h}</h3><p>${x.p}</p><ul class="tags">${x.tags.map(t=>`<li>${t}</li>`).join('')}</ul><div class="stats">${x.s.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div></div></article>`).join('');
 
 const exp=[
 ["2025 – 2026","Marketing Manager, Global Events","Archlet · B2B SaaS · Remote","Sole marketer owning event strategy: 35+ events a year, €2.9M influenced pipeline and the Elevate+ flagship."],
