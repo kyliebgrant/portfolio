@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kylie Grant</title>
 <meta name="claude:search" content="A one-page personal portfolio website for a B2B marketer focused on events, field marketing, ABM and content. Visitors scroll through a large editorial name headline, a collage of event photos, headline results, selected projects labeled by area, an about section, experience and contact links. Bold condensed type with bold italic accents in forest green and blush pink on white, like an editorial magazine.">
+<meta name="description" content="Kylie Grant is a B2B marketer in Barcelona who turns events, campaigns and content into pipeline: €2.9M influenced and €810K closed-won from events in 12 months.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kyliebgrant.com/">
+<meta property="og:title" content="Kylie Grant | B2B marketing & events">
+<meta property="og:description" content="B2B marketer who turns events, campaigns and content into real pipeline. Based in Barcelona, happy to travel.">
+<meta property="og:image" content="https://kyliebgrant.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
 <style>
@@ -207,7 +219,7 @@ const projects=[
 {a:"Events · Analytics",k:"pipeline",bg:"#f4f1ef",fg:"#2f5d46",t:"Event ROI",h:"An event portfolio that pays back",p:"Built event attribution and dashboards in HubSpot, reviewed them with sales, and cut or scaled every event on its numbers. Vendor negotiation brought costs down at the same time.",tags:["HubSpot","Attribution","Budget"],s:[["€2.9M","pipeline"],["€810K","closed-won"],["−20%","event costs"]]},
 {a:"ABM",k:"abm",bg:"#f2c6c0",fg:"#1c1b1a",t:"ABM Program",h:"Account-based campaigns with sales",p:"At Onlive, built ABM campaigns with sales for a list of target accounts, turning a cold target list into engaged buyers and booked meetings.",tags:["ABM","Sales alignment","Content"],s:[["27%","engagement rate"],["2.5x","qualified meetings"],["3","months"]]},
 {a:"Web & SEO",k:"web",bg:"#f4f1ef",fg:"#2f5d46",t:"Web Migration",h:"Website migration to HubSpot",p:"Led Onlive's move to HubSpot CMS, rebuilding the site plus campaign and event landing pages, and set it up to grow organic traffic.",tags:["HubSpot CMS","SEO","Landing pages"],s:[["+130%","organic traffic"],["6","months"],["HubSpot","CMS migration"]]},
-{a:"AI & automation",k:"agent",bg:"#2f5d46",fg:"#fff",t:"Event AI agent",h:"An agent that scores events",p:"Built agentic workflows for research, lead routing and reporting, including an agent that scores prospective events against our ICP and budget before we commit.",tags:["Claude","Clay","Zapier","HubSpot"],s:[["4–5h","saved a week"],["ICP","+ budget scoring"],["3","areas automated"]]}
+{a:"AI & automation",k:"agent",bg:"#2f5d46",fg:"#fff",t:"Event AI agent",h:"An agent that scores events",p:"Built agentic workflows for research, lead routing and reporting, including an agent that scores prospective events against our ICP and budget before we commit.",tags:["Claude","Clay","Zapier","HubSpot"],s:[["4–5h","saved a week"],["ICP","+ budget scoring"],["300+","events scored"]]}
 ];
 document.getElementById('projects').innerHTML=projects.map(x=>`<article class="proj"><div class="art" style="--fg:${x.fg}"><span class="area">${x.a}</span>${x.img?`<img src="${x.img}" alt="${x.alt}" loading="lazy"><i class="shade"></i>`:art[x.k](x.bg)}<h3 class="d">${x.t}</h3></div><div class="pb"><h3>${x.h}</h3><p>${x.p}</p><ul class="tags">${x.tags.map(t=>`<li>${t}</li>`).join('')}</ul><div class="stats">${x.s.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div></div></article>`).join('');
 
