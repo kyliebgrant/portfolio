@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kylie Grant</title>
-<meta name="claude:search" content="A one-page personal portfolio website for a B2B marketer focused on events, field marketing, ABM and content. Visitors scroll through a large editorial name headline, an abstract geometric illustration, headline results, selected projects labeled by area, an about section, experience and contact links. Bold condensed type with a rounded script accent in forest green and blush pink on white, like an editorial magazine.">
+<meta name="claude:search" content="A one-page personal portfolio website for a B2B marketer focused on events, field marketing, ABM and content. Visitors scroll through a large editorial name headline, an abstract geometric illustration, headline results, selected projects labeled by area, an about section, experience and contact links. Bold condensed type with bold italic accents in forest green and blush pink on white, like an editorial magazine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Pacifico&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
 <style>
 /* VOICE  occasion: a confident personal site, editorial, punchy not loud
    IDEA   an event program + all-access pass: the person as the headline act
@@ -26,7 +26,7 @@ img,svg{max-width:100%}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
 .d{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:-.005em;margin:0}
-.it{font-family:Pacifico,"Brush Script MT",cursive;font-style:normal;font-weight:400;letter-spacing:0}
+.it{font-family:"Inter Tight",system-ui,sans-serif;font-style:italic;font-weight:700;letter-spacing:-.01em}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--line)}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:14px max(5vw,16px)}
 nav .logo{font-family:Anton,sans-serif;font-size:22px;text-transform:uppercase;text-decoration:none;color:var(--red)}
@@ -41,7 +41,7 @@ nav ul a:hover{color:var(--red)}
 .name{font-size:clamp(52px,15.5vw,230px);color:var(--red)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(18px,2.5vw,32px);padding-bottom:clamp(28px,4vw,56px)}
 .lede{font-size:clamp(22px,2.4vw,32px);line-height:1.22;font-weight:500;letter-spacing:-.01em;margin:0 0 26px;max-width:24ch}
-.lede .it{font-size:.92em;line-height:1.35;color:var(--red)}
+.lede .it{color:var(--red)}
 .meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 28px;padding:0;list-style:none;color:var(--soft);font-size:15px}
 .meta b{color:var(--ink);font-weight:600}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -50,7 +50,7 @@ nav ul a:hover{color:var(--red)}
 @media (prefers-reduced-motion:no-preference){.orbit{transform-box:view-box;transform-origin:170px 190px;animation:orb 40s linear infinite}@keyframes orb{to{transform:rotate(360deg)}}}
 .ticker{background:var(--ink);color:var(--bg);overflow:hidden;border-block:1.5px solid var(--ink)}
 .ticker .row{display:flex;gap:28px;white-space:nowrap;padding:12px 0;font-family:Anton,sans-serif;font-size:clamp(22px,3vw,34px);text-transform:uppercase;width:max-content}
-.ticker span::after{content:"✳";color:var(--pink);margin-left:28px}
+.ticker span::after{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--pink);margin-left:28px;vertical-align:middle}
 @media (prefers-reduced-motion:no-preference){.ticker .row{animation:tk 40s linear infinite}@keyframes tk{to{transform:translateX(-50%)}}}
 .sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:clamp(24px,3vw,40px);border-bottom:1.5px solid var(--line);padding-bottom:16px}
 .sh h2{font-size:clamp(44px,7vw,96px)}
@@ -72,7 +72,7 @@ nav ul a:hover{color:var(--red)}
 .stats span{display:block;margin-top:6px;font-size:13px;line-height:1.35;color:var(--soft)}
 .about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:start}
 .about h2{font-size:clamp(44px,7vw,96px)}
-.about h2 .it{text-transform:none;color:var(--red);font-size:.44em;line-height:1.3;display:block;margin-top:14px}
+.about h2 .it{text-transform:none;color:var(--red);font-size:.36em;line-height:1.2;display:block;margin-top:14px;max-width:14ch}
 .bio p{margin:0 0 18px;font-size:18px;max-width:62ch}
 .bio p:first-child{font-size:clamp(21px,2vw,26px);line-height:1.35;font-weight:500}
 .skills{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
@@ -88,7 +88,7 @@ nav ul a:hover{color:var(--red)}
 .exp p{margin:0;color:var(--soft);font-size:16px}
 .contact{background:var(--red);color:#fff}
 .contact .d{font-size:clamp(60px,12vw,180px)}
-.contact .it{font-size:clamp(20px,2.2vw,28px);margin:18px 0 32px;max-width:32ch;line-height:1.45}
+.contact .it{font-size:clamp(22px,2.4vw,30px);font-weight:600;margin:18px 0 32px;max-width:30ch;line-height:1.25}
 .clinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid #fff}
 .clinks a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:2px solid #fff;text-decoration:none;font-size:clamp(18px,2vw,24px);font-weight:600}
 .clinks a:first-child{border-right:2px solid #fff;padding-right:24px}
